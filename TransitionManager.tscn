@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/TransitionManager/TransitionManager.cs" id="1_tm"]
+[ext_resource type="Shader" path="res://addons/TransitionManager/fractal_spheres.gdshader" id="2_shader"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_msg"]
+content_margin_left = 5.0
+content_margin_top = 10.0
+content_margin_right = 5.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0, 0.6039216)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 10
+shadow_color = Color(0.07058824, 0.0627451, 0.12156863, 1)
+shadow_offset = Vector2(-5, 10)
+anti_aliasing_size = 4.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kal"]
+shader = ExtResource("2_shader")
+shader_parameter/speed = 0.05
+shader_parameter/alpha = 1.0
+shader_parameter/color_a = Color(0.59607846, 0.03137255, 1, 1)
+shader_parameter/color_b = Color(0.023529412, 0.49019608, 0, 1)
+shader_parameter/color_c = Color(0.2784314, 0.2784314, 0.2784314, 1)
+shader_parameter/color_d = Color(0.24705882, 0.24705882, 0.8509804, 1)
+shader_parameter/void_color = Color(0.08627451, 0.019607844, 0.16862746, 1)
+shader_parameter/brightness = 1.0
+shader_parameter/distortion = 0.1
+shader_parameter/dither_amount = 0.15
+
+[node name="TransitionManager" type="Control" node_paths=PackedStringArray("TransitionAudio", "TransitionMessageLabel", "TransitionMessagePanel", "_colorRect", "_kaleidoscopeRect")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tm")
+TransitionAudio = NodePath("TransitionAudio")
+TransitionMessageLabel = NodePath("CenterContainer/PanelContainer/TransitionMessageContainer")
+TransitionMessagePanel = NodePath("CenterContainer/PanelContainer")
+_colorRect = NodePath("BlackColorRect")
+_kaleidoscopeRect = NodePath("MapTransition")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+z_index = 101
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_msg")
+
+[node name="TransitionMessageContainer" type="RichTextLabel" parent="CenterContainer/PanelContainer"]
+z_index = 101
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0
+
+[node name="BlackColorRect" type="ColorRect" parent="."]
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0, 0, 0, 1)
+
+[node name="TransitionAudio" type="AudioStreamPlayer" parent="."]
+
+[node name="MapTransition" type="ColorRect" parent="."]
+z_index = 100
+material = SubResource("ShaderMaterial_kal")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
