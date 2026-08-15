@@ -22,7 +22,7 @@ threaded scene loading (no hitch on scene swap). Dependency-free — logs via
 1. Copy/clone this folder to `res://addons/TransitionKit/`.
 2. Register the autoload (Project Settings → Autoload):
    ```
-   TransitionManager = "res://addons/TransitionKit/TransitionManager.tscn"
+   TransitionManager = "*res://addons/TransitionKit/TransitionManager.tscn"
    ```
    It draws on top of everything (full-rect `Control`, high `z_index`).
 
