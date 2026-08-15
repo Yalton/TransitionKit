@@ -1,6 +1,6 @@
 using Godot;
 
-namespace SceneTransitions;
+namespace TransitionKit;
 
 /// <summary>
 /// Minimal standalone logging shim. Mirrors the signatures of a typical module

@@ -1,4 +1,4 @@
-# TransitionManager (Godot C# addon)
+# TransitionKit (Godot C# addon)
 
 A full-screen scene-transition autoload for Godot 4 / C#: async fade-to-black, a
 bundled kaleidoscope shader transition, centered transition messages, and
@@ -14,22 +14,22 @@ threaded scene loading (no hitch on scene swap). Dependency-free — logs via
 | `fractal_spheres.gdshader` | The kaleidoscope transition effect. |
 | `Log.cs` | Internal `GD.Print` logging shim. |
 
-> Scenes reference scripts at `res://addons/TransitionManager/...`, so install the
-> folder at exactly that path (`addons/TransitionManager/`).
+> Scenes reference scripts at `res://addons/TransitionKit/...`, so install the
+> folder at exactly that path (`addons/TransitionKit/`).
 
 ## Setup
 
-1. Copy/clone this folder to `res://addons/TransitionManager/`.
+1. Copy/clone this folder to `res://addons/TransitionKit/`.
 2. Register the autoload (Project Settings → Autoload):
    ```
-   TransitionManager = "res://addons/TransitionManager/TransitionManager.tscn"
+   TransitionManager = "res://addons/TransitionKit/TransitionManager.tscn"
    ```
    It draws on top of everything (full-rect `Control`, high `z_index`).
 
 ## Usage
 
 ```csharp
-using SceneTransitions;
+using TransitionKit;
 
 // Simple fade
 await TransitionManager.Instance.FadeToBlack();
@@ -71,9 +71,16 @@ autoload to your own `AudioStream`s; they play through the bundled
 - The kaleidoscope colors are editable on the `MapTransition` node's
   `ShaderMaterial` in the editor.
 
+## Porting caveats
+
+Ships a `.tscn`, so it must be installed at `res://addons/TransitionKit/`
+exactly. Bundles `fractal_spheres.gdshader`. Draws over everything via a
+full-rect Control at high z_index — a host project's own overlays need a
+higher layer.
+
 ## Shipping as a submodule
 
 ```bash
-git rm -r addons/TransitionManager      # if it was committed inline first
-git submodule add git@github.com:Yalton/TransitionManager.git addons/TransitionManager
+git rm -r addons/TransitionKit      # if it was committed inline first
+git submodule add git@github.com:Yalton/TransitionManager.git addons/TransitionKit
 ```

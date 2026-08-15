@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.Threading.Tasks;
 
-namespace SceneTransitions;
+namespace TransitionKit;
 
 /// <summary>
 /// Autoload that owns a full-screen overlay for fade-to-black, a kaleidoscope

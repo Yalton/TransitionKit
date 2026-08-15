@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://addons/TransitionManager/TransitionManager.cs" id="1_tm"]
-[ext_resource type="Shader" path="res://addons/TransitionManager/fractal_spheres.gdshader" id="2_shader"]
+[ext_resource type="Script" path="res://addons/TransitionKit/TransitionManager.cs" id="1_tm"]
+[ext_resource type="Shader" path="res://addons/TransitionKit/fractal_spheres.gdshader" id="2_shader"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_msg"]
 content_margin_left = 5.0
