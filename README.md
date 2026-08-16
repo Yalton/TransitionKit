@@ -17,6 +17,24 @@ threaded scene loading (no hitch on scene swap). Dependency-free — logs via
 > Scenes reference scripts at `res://addons/TransitionKit/...`, so install the
 > folder at exactly that path (`addons/TransitionKit/`).
 
+## Install
+
+The repository is private, so whoever installs it needs access to
+`repo.billbert.co`.
+
+As a submodule, if you want `git pull` to bring updates:
+
+```bash
+git submodule add git@repo.billbert.co:yalt/TransitionKit.git addons/TransitionKit
+```
+
+Or copy the folder into `res://addons/TransitionKit/`. There is no build step and no
+dependencies, so a plain copy works exactly as well and is easier to edit in
+place — which the porting caveats below assume you may want to.
+
+If you already committed the folder inline, `git rm -r --cached addons/TransitionKit`
+first; `git submodule add` refuses a path that is already in the index.
+
 ## Setup
 
 1. Copy/clone this folder to `res://addons/TransitionKit/`.
@@ -78,9 +96,3 @@ exactly. Bundles `fractal_spheres.gdshader`. Draws over everything via a
 full-rect Control at high z_index — a host project's own overlays need a
 higher layer.
 
-## Shipping as a submodule
-
-```bash
-git rm -r addons/TransitionKit      # if it was committed inline first
-git submodule add git@github.com:Yalton/TransitionManager.git addons/TransitionKit
-```
