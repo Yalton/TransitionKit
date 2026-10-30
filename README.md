@@ -19,30 +19,37 @@ threaded scene loading (no hitch on scene swap). Dependency-free — logs via
 
 ## Install
 
-The repository is private, so whoever installs it needs access to
-`repo.billbert.co`.
-
-As a submodule, if you want `git pull` to bring updates:
-
 ```bash
-git submodule add git@repo.billbert.co:yalt/TransitionKit.git addons/TransitionKit
+git submodule add -b stitchability git@repo.billbert.co:yalt/TransitionKit.git addons/TransitionKit
 ```
 
-Or copy the folder into `res://addons/TransitionKit/`. There is no build step and no
-dependencies, so a plain copy works exactly as well and is easier to edit in
-place — which the porting caveats below assume you may want to.
+## Wiring
 
-If you already committed the folder inline, `git rm -r --cached addons/TransitionKit`
-first; `git submodule add` refuses a path that is already in the index.
+Register the autoload in `project.godot`:
 
-## Setup
+```ini
+[autoload]
+TransitionManager="*res://addons/TransitionKit/TransitionManager.tscn"
+```
 
-1. Copy/clone this folder to `res://addons/TransitionKit/`.
-2. Register the autoload (Project Settings → Autoload):
-   ```
-   TransitionManager = "*res://addons/TransitionKit/TransitionManager.tscn"
-   ```
-   It draws on top of everything (full-rect `Control`, high `z_index`).
+Then use it:
+
+```csharp
+using TransitionKit;
+
+public override async void _Ready()
+{
+    // autoload prints "[TransitionKit] live"
+    await TransitionManager.Instance.FadeToBlack();
+    await TransitionManager.Instance.FadeFromBlack();
+}
+```
+
+Running the game prints `[TransitionKit] live` once.
+
+It draws on top of everything (full-rect `Control`, high `z_index`). The kit
+must be installed at exactly `res://addons/TransitionKit/` because its scene
+references scripts by that path.
 
 ## Usage
 
@@ -86,8 +93,6 @@ autoload to your own `AudioStream`s; they play through the bundled
 
 - No `[GlobalClass]`, so it won't collide with a host project's types; the script
   is attached by path in the bundled scene.
-- The kaleidoscope colors are editable on the `MapTransition` node's
-  `ShaderMaterial` in the editor.
 
 ## Porting caveats
 

@@ -15,6 +15,7 @@ namespace TransitionKit;
 /// </summary>
 public partial class TransitionManager : Control
 {
+	private static bool _liveMarkerPrinted;
 	private const string MODULE_NAME = "TransitionManager";
 
 	private static TransitionManager _instance;
@@ -69,6 +70,11 @@ public partial class TransitionManager : Control
 
 	public override void _Ready()
 	{
+		if (!_liveMarkerPrinted)
+		{
+			_liveMarkerPrinted = true;
+			GD.Print("[TransitionKit] live");
+		}
 		_instance = this;
 
 		Log.RegisterModule(MODULE_NAME, false);
