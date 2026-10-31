@@ -13,7 +13,7 @@ entry:
   - "TransitionManager.Instance"
   - "TransitionManager.TransitionToScene"
   - "TransitionManager.FadeToBlack"
-liveness: "prints [TransitionKit] live at startup"
+liveness: "[TransitionKit] live"
 docs: README.md
 example: README.md#wiring
 test: "godot --headless --path ../TransitionKit.demo -- --smoke"

@@ -35,13 +35,17 @@ TransitionManager="*res://addons/TransitionKit/TransitionManager.tscn"
 Then use it:
 
 ```csharp
+using Godot;
 using TransitionKit;
 
-public override async void _Ready()
+public partial class Main : Node
 {
-    // autoload prints "[TransitionKit] live"
-    await TransitionManager.Instance.FadeToBlack();
-    await TransitionManager.Instance.FadeFromBlack();
+    public override async void _Ready()
+    {
+        // autoload prints "[TransitionKit] live"
+        await TransitionManager.Instance.FadeToBlack();
+        await TransitionManager.Instance.FadeFromBlack();
+    }
 }
 ```
 
