@@ -20,7 +20,7 @@ threaded scene loading (no hitch on scene swap). Dependency-free — logs via
 ## Install
 
 ```bash
-git submodule add -b stitchability git@repo.billbert.co:yalt/TransitionKit.git addons/TransitionKit
+git submodule add git@repo.billbert.co:artifactory/TransitionKit.git addons/TransitionKit
 ```
 
 ## Wiring
